@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated exchange user profile, KYC status, withdrawal PIN hash, and favorite pairs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "kycStatus": { "type": "string", "enum": ["UNVERIFIED", "PENDING", "VERIFIED", "REJECTED"] },
+        "kycRejectionReason": { "type": "string" },
+        "pinHash": { "type": "string" },
+        "favoriteSymbols": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "kycStatus", "favoriteSymbols", "createdAt", "updatedAt"]
+    },
+    "WalletBalance": {
+      "title": "WalletBalance",
+      "description": "Custodial Spot and Futures wallet balances per cryptocurrency asset.",
+      "type": "object",
+      "properties": {
+        "asset": { "type": "string" },
+        "spotAvailable": { "type": "number" },
+        "spotFrozen": { "type": "number" },
+        "futuresAvailable": { "type": "number" },
+        "futuresFrozen": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["asset", "spotAvailable", "spotFrozen", "futuresAvailable", "futuresFrozen", "updatedAt"]
+    },
+    "ExternalAddress": {
+      "title": "ExternalAddress",
+      "description": "Saved external withdrawal wallet address in the user address book.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "asset": { "type": "string" },
+        "network": { "type": "string" },
+        "address": { "type": "string" },
+        "memoTag": { "type": "string" },
+        "whitelisted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "asset", "network", "address", "whitelisted", "createdAt", "updatedAt"]
+    },
+    "ExchangeOrder": {
+      "title": "ExchangeOrder",
+      "description": "Spot or Perpetual Futures Limit/Market order.",
+      "type": "object",
+      "properties": {
+        "marketType": { "type": "string", "enum": ["SPOT", "FUTURES"] },
+        "symbol": { "type": "string" },
+        "side": { "type": "string", "enum": ["BUY", "SELL", "LONG", "SHORT"] },
+        "orderType": { "type": "string", "enum": ["LIMIT", "MARKET"] },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "filledQty": { "type": "number" },
+        "leverage": { "type": "integer" },
+        "marginMode": { "type": "string", "enum": ["CROSS", "ISOLATED"] },
+        "tpPrice": { "type": "number" },
+        "slPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["OPEN", "FILLED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["marketType", "symbol", "side", "orderType", "price", "quantity", "filledQty", "leverage", "marginMode", "status", "createdAt", "updatedAt"]
+    },
+    "FuturesPosition": {
+      "title": "FuturesPosition",
+      "description": "Open or closed USDT-M perpetual futures position.",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "side": { "type": "string", "enum": ["LONG", "SHORT"] },
+        "marginMode": { "type": "string", "enum": ["CROSS", "ISOLATED"] },
+        "leverage": { "type": "integer" },
+        "entryPrice": { "type": "number" },
+        "size": { "type": "number" },
+        "margin": { "type": "number" },
+        "tpPrice": { "type": "number" },
+        "slPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "realizedPnl": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["symbol", "side", "marginMode", "leverage", "entryPrice", "size", "margin", "status", "realizedPnl", "createdAt", "updatedAt"]
+    },
+    "CopySubscription": {
+      "title": "CopySubscription",
+      "description": "Active or stopped Copy Trading subscription following a lead trader.",
+      "type": "object",
+      "properties": {
+        "traderId": { "type": "string" },
+        "traderName": { "type": "string" },
+        "copyMode": { "type": "string", "enum": ["FIXED_AMOUNT", "FIXED_RATIO"] },
+        "amountPerOrder": { "type": "number" },
+        "stopLossPercent": { "type": "number" },
+        "allocatedMargin": { "type": "number" },
+        "realizedPnl": { "type": "number" },
+        "status": { "type": "string", "enum": ["ACTIVE", "STOPPED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["traderId", "traderName", "copyMode", "amountPerOrder", "stopLossPercent", "allocatedMargin", "realizedPnl", "status", "createdAt", "updatedAt"]
+    },
+    "KycRequest": {
+      "title": "KycRequest",
+      "description": "Manual KYC identity verification submission reviewed in Admin Review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "fullName": { "type": "string" },
+        "country": { "type": "string" },
+        "documentType": { "type": "string", "enum": ["PASSPORT", "NATIONAL_ID", "DRIVERS_LICENSE"] },
+        "documentNumber": { "type": "string" },
+        "frontDocLabel": { "type": "string" },
+        "backDocLabel": { "type": "string" },
+        "selfieLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "fullName", "country", "documentType", "documentNumber", "frontDocLabel", "selfieLabel", "status", "createdAt", "updatedAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "Manual cryptocurrency deposit request awaiting Admin verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "asset": { "type": "string" },
+        "network": { "type": "string" },
+        "depositAddress": { "type": "string" },
+        "amount": { "type": "number" },
+        "txId": { "type": "string" },
+        "receiptLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "asset", "network", "depositAddress", "amount", "txId", "status", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Manual cryptocurrency withdrawal request with frozen balance awaiting Admin approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "asset": { "type": "string" },
+        "network": { "type": "string" },
+        "destinationAddress": { "type": "string" },
+        "destinationLabel": { "type": "string" },
+        "amount": { "type": "number" },
+        "networkFee": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "asset", "network", "destinationAddress", "destinationLabel", "amount", "networkFee", "netAmount", "status", "createdAt", "updatedAt"]
+    },
+    "PriceAlert": {
+      "title": "PriceAlert",
+      "description": "User-configured cryptocurrency price or 24h percentage change alert trigger.",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "baseAsset": { "type": "string" },
+        "conditionType": { "type": "string", "enum": ["PRICE_ABOVE", "PRICE_BELOW", "CHANGE_UP_PERCENT", "CHANGE_DOWN_PERCENT"] },
+        "targetValue": { "type": "number" },
+        "frequency": { "type": "string", "enum": ["ONCE", "RECURRING"] },
+        "note": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "triggerCount": { "type": "integer" },
+        "lastTriggeredPrice": { "type": "number" },
+        "lastTriggeredAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["symbol", "baseAsset", "conditionType", "targetValue", "frequency", "enabled", "triggerCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, KYC state, PIN hash, and favorite pairs."
+    },
+    "/users/{userId}/wallets/{asset}": {
+      "schema": { "$ref": "#/entities/WalletBalance" },
+      "description": "Per-asset custodial Spot & Futures balances."
+    },
+    "/users/{userId}/address_book/{addressId}": {
+      "schema": { "$ref": "#/entities/ExternalAddress" },
+      "description": "Saved external wallet withdrawal addresses."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ExchangeOrder" },
+      "description": "User Spot and Futures orders."
+    },
+    "/users/{userId}/positions/{positionId}": {
+      "schema": { "$ref": "#/entities/FuturesPosition" },
+      "description": "User Perpetual Futures positions."
+    },
+    "/users/{userId}/copy_trades/{copyId}": {
+      "schema": { "$ref": "#/entities/CopySubscription" },
+      "description": "User Copy Trading subscriptions."
+    },
+    "/users/{userId}/price_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/PriceAlert" },
+      "description": "User custom cryptocurrency price alert triggers."
+    },
+    "/kyc_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/KycRequest" },
+      "description": "Manual KYC submissions for Admin review."
+    },
+    "/deposit_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "Manual deposit TXID requests for Admin review."
+    },
+    "/withdrawal_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Manual withdrawal requests for Admin review."
+    }
+  }
+}

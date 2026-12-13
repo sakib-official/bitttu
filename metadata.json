@@ -1,0 +1,6 @@
+{
+  "name": "Bitunix",
+  "description": "Cryptocurrency exchange with live candlestick charts, Spot & Futures trading, Copy Trading, custodial wallet, manual KYC/deposits/withdrawals, and Admin Review console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
